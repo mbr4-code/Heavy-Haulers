@@ -95,7 +95,7 @@ namespace HeavyHaulers.Vehicle
             string reason = string.Empty;
             bool canRaise = relevant && dumpBody.IsLowered &&
                 dumpBody.CanBeginRaise(out reason);
-            // Hide dump-body controls while the vehicle exceeds the existing stationary-speed threshold.
+            // Use the existing stationary threshold for both control visibility and command availability.
             bool stopped = vehicle.SpeedKph <= Mathf.Max(0f, stationarySpeedKph);
             bool showRaise = relevant && stopped && dumpBody.IsLowered;
             bool showLower = relevant && stopped && !dumpBody.IsLowered;
