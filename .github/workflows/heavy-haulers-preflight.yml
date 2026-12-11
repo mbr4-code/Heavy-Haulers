@@ -1,0 +1,19 @@
+name: Heavy Haulers Preflight Validation
+
+on:
+  push:
+    branches:
+      - "preflight/**"
+
+permissions:
+  contents: read
+
+jobs:
+  repository-validation:
+    name: Static Unity project validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate Unity metadata, GUIDs and assembly definitions
+        run: python3 Tools/validate_unity_metadata.py
