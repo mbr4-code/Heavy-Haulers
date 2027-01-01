@@ -1,23 +1,24 @@
 # Heavy Haulers — Project Continuity & Recovery Handoff
 
-**Last updated:** 2026-12-13  
-**Repository:** https://github.com/mbr911/Heavy-Haulers  
-**Working branch:** `chatgpt-edits`  
-**Checkpoint commit when this document was created:** `876852ac95b979ea49b8168fe595227af070f6f2`  
-**Purpose:** Resume work safely after a lost, reset, or new ChatGPT conversation without asking the owner to repeat decisions or re-auditing completed work.
+**Last updated:** 2026-12-31  
+**Repository:** https://github.com/mbr4-code/Heavy-Haulers  
+**Working branch:** `main` (merged `origin/chatgpt-edits` at `cb51a5a1`)  
+**Current checkpoint commit:** `cb51a5a1` (plus subsequent docs update commit)  
+**Purpose:** Resume work safely after a lost, reset, or new agent conversation without asking the owner to repeat decisions or re-auditing completed work.
 
 > This document is a continuity index, not proof that the game is playable. The Git tree is the source of truth for committed work. Generated Unity assets, successful compilation, device behavior, and release readiness must never be inferred from editor scripts or documentation alone.
 
 ## 1. Start here when a conversation is new
 
-1. Open this file first, then read:
+1. Open this file first, together with `AGENTS.md`, then read only the relevant linked docs for the next task:
    - [MVP launch scope](MVP_LAUNCH_SCOPE.md)
+   - [DAF 1600 F218 playable prefab](DAF_1600_F218_PLAYABLE_PREFAB.md)
    - [First playable APK integration](FIRST_PLAYABLE_APK_INTEGRATION.md)
    - [Audio asset plan](AUDIO_ASSET_PLAN.md)
    - [Audio asset manifest](AUDIO_ASSET_MANIFEST.md)
-2. Inspect the latest `chatgpt-edits` branch head and recent commits. Do not assume the checkpoint SHA above is still the latest.
+2. Inspect the latest **`main`** branch head and recent commits. Do not assume the checkpoint SHA above is still the latest.
 3. Inspect only the files needed for the next implementation task. Do not repeat broad audits or re-check already settled decisions without a concrete reason.
-4. Continue implementation in the existing branch. Commit coherent batches and update this handoff in the same batch or immediately after it.
+4. Continue implementation on **`main`**. Commit coherent batches and **update both `AGENTS.md` (when workflow/plan changes) and this handoff after every batch**.
 5. In the first reply to the owner, state the actual current checkpoint and continue. Do not ask them to restate project context already recorded here.
 
 ## 2. Owner's working rules — must preserve

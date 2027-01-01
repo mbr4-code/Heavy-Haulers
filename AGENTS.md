@@ -41,11 +41,23 @@ Never claim that documentation, generator code, or a planned workflow proves a U
 
 ## 4. Branch and change safety
 
-- Make project changes only on the explicitly authorized working branch. The current handoff identifies `chatgpt-edits`; confirm that branch exists and use it unless the owner explicitly directs otherwise.
-- Never push changes to `main`, merge into `main`, or rewrite shared history unless the owner explicitly authorizes that exact operation.
+- The active working branch is **`main`** (per the owner's explicit directive on 2026-12-31, after merging `origin/chatgpt-edits` into `main` at commit `cb51a5a1`).
+- Do not switch back to `chatgpt-edits` unless the owner explicitly directs otherwise.
 - Preserve existing user-authored work. Inspect the target file and branch before editing; do not overwrite unrelated changes.
 - Make coherent, reviewable commits with clear messages.
+- After every meaningful batch of work, update **both** `AGENTS.md` (if rules, plan, or workflow changed) and `Assets/HeavyHaulers/Docs/PROJECT_CONTINUITY_HANDOFF.md` (checkpoint SHA, changed files, status, blockers, and next step).
 - Do not upload ZIP archives, Unity `Library` folders, or temporary review-package directories.
+
+## 4.1 Current execution plan & workflow
+
+1. **Branch alignment (Done):** Merge `origin/chatgpt-edits` into `main` (`cb51a5a1`).
+2. **DAF 1600 F218 preparation (Next priority):**
+   - Audit and finish the existing 24-part OBJ model (`Assets/HeavyHaulers/Vehicles/DAF1600F218/Models/LOD0_Parts/`), materials/textures, `DAF_1600_F218.prefab`, `DAFTruckPrefabCatalog.asset`, and `DAF1600F218Setup.cs`.
+   - Resolve the missing mobile LOD1/LOD2, UV/texture coverage, and axis/hinge/WheelCollider alignment notes recorded in `DAF_1600_F218_PLAYABLE_PREFAB.md`.
+   - Verify whether the owner wants DAF 1600 F218 to become the active starter truck in the Atbara release-scene generator again (currently `MAN_TGS` is set as bootstrap starter on `chatgpt-edits` history).
+3. **Atbara MVP loop:** Keep the complete first job (accept → load → drive → discharge → reward → save) working cleanly.
+4. **Audio & UI polish:** Close remaining MVP audio gaps and HUD clarity items.
+5. **Post-batch handoff:** Commit and update `PROJECT_CONTINUITY_HANDOFF.md` (and `AGENTS.md` when workflow/plan changes) after every batch.
 
 ## 5. Unity and verification restrictions
 
