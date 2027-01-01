@@ -15,9 +15,9 @@ namespace HeavyHaulers.Editor
         private const string OutputFolder = "Assets/HeavyHaulers/Generated/UI/Settings";
         private const string PrefabPath = OutputFolder + "/SettingsScreen.prefab";
         private static readonly Color Background = new Color(0.09f, 0.10f, 0.12f, 0.98f);
-        private static readonly Color Panel = new Color(0.16f, 0.17f, 0.19f, 0.98f);
-        private static readonly Color Accent = new Color(0.92f, 0.65f, 0.20f, 1f);
-        private static readonly Color TextColor = new Color(0.95f, 0.95f, 0.93f, 1f);
+        private static readonly Color Panel = HeavyHaulersUiTheme.SlatePanelSolid;
+        private static readonly Color Accent = HeavyHaulersUiTheme.AmberAccent;
+        private static readonly Color TextColor = HeavyHaulersUiTheme.SandText;
 
         [MenuItem("Heavy Haulers/UI/Generate Screen 9 - Settings")]
         public static void Generate()

@@ -19,12 +19,12 @@ namespace HeavyHaulers.Editor
 
         // Palette: Docs/UI_Reference/README_UI_REFERENCE.md (exact).
         private static readonly Color Bg = Hex("1f1c19");
-        private static readonly Color Panel = new Color(40f / 255f, 35f / 255f, 30f / 255f, 0.88f);
+        private static readonly Color Panel = HeavyHaulersUiTheme.SlatePanel;
         private static readonly Color Line = Hex("5b5144");
-        private static readonly Color TextPrimary = Hex("f2ebdc");
-        private static readonly Color Muted = Hex("aa9e88");
-        private static readonly Color Amber = Hex("f0a82e");
-        private static readonly Color ButtonBg = Hex("38332c");
+        private static readonly Color TextPrimary = HeavyHaulersUiTheme.SandText;
+        private static readonly Color Muted = HeavyHaulersUiTheme.DustMuted;
+        private static readonly Color Amber = HeavyHaulersUiTheme.AmberAccent;
+        private static readonly Color ButtonBg = HeavyHaulersUiTheme.SlateButton;
         private static readonly Color BarBg = Hex("3a352e");
         private static readonly Color OnAmber = Hex("2b1c04");
         private static readonly Color TruckDark = new Color(0.082f, 0.059f, 0.039f, 1f);
