@@ -49,18 +49,18 @@ namespace HeavyHaulers.Editor
                 TextAnchor.MiddleCenter, new Vector2(0f, 1f), new Vector2(0f, 1f),
                 new Vector2(1224f, -194f), new Vector2(1800f, -76f));
             titleAmber.fontStyle = FontStyle.Bold;
-            titleAmber.color = new Color(0.94f, 0.66f, 0.18f, 1f);
+            titleAmber.color = HeavyHaulersUiTheme.AmberAccent;
 
             Text title = MakeText(background, "Title", "HAULERS", 110,
                 TextAnchor.MiddleCenter, new Vector2(0f, 1f), new Vector2(0f, 1f),
                 new Vector2(1224f, -312f), new Vector2(1800f, -194f));
             title.fontStyle = FontStyle.Bold;
-            title.color = new Color(0.95f, 0.92f, 0.86f, 1f);
+            title.color = HeavyHaulersUiTheme.SandText;
 
-            Text subtitle = MakeText(background, "Subtitle", "MAN TGS 8×4  |  COMPANY CAREER",
+            Text subtitle = MakeText(background, "Subtitle", "ATBARA, SUDAN  |  COMPANY CAREER",
                 25, TextAnchor.MiddleCenter, new Vector2(0f, 1f), new Vector2(0f, 1f),
                 new Vector2(1224f, -352f), new Vector2(1800f, -312f));
-            subtitle.color = new Color(0.76f, 0.72f, 0.65f, 1f);
+            subtitle.color = HeavyHaulersUiTheme.DustMuted;
 
             Button continueButton = MakeMenuItem(background, "ContinueButton", "Continue career", 432f, true);
             Button newCareerButton = MakeMenuItem(background, "NewCareerButton", "New career", 538f, false);

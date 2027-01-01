@@ -14,9 +14,9 @@ namespace HeavyHaulers.Editor
     {
         private const string Folder = "Assets/HeavyHaulers/Generated/UI";
         private const string PrefabPath = Folder + "/DrivingHUDScreen.prefab";
-        private static readonly Color Panel = new Color(0.035f, 0.045f, 0.055f, 0.72f);
-        private static readonly Color Accent = new Color(0.941f, 0.659f, 0.180f, 1f);
-        private static readonly Color TextColor = new Color(0.96f, 0.96f, 0.93f, 1f);
+        private static readonly Color Panel = HeavyHaulersUiTheme.SlatePanel;
+        private static readonly Color Accent = HeavyHaulersUiTheme.AmberAccent;
+        private static readonly Color TextColor = HeavyHaulersUiTheme.SandText;
         private static Sprite hudSprite;
 
         [MenuItem("Heavy Haulers/UI/Generate Driving HUD")]
