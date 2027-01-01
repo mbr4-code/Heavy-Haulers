@@ -1,58 +1,90 @@
-# Heavy Haulers — Agent Instructions
+# Heavy Haulers — AI Agent Instructions
 
-These instructions apply to every task and response in this repository.
+These instructions apply to ChatGPT, Claude, Copilot, coding agents, and human contributors working in this repository.
 
-## Goal
-Build a near-complete game around one truck only: MAN TGS 8×4. DAF is not the starter truck and must not be substituted. First make the complete playable loop work:
+## 1. Understand the project first
 
-Main Menu → Career → Hub (Workshop, Garage, Contracts) → Loading → Driving → Delivery → Reward → Save → Continue.
+Heavy Haulers is a Sudan-inspired Android heavy dump-truck simulation built with Unity 6.6. The game focuses on operating a construction-haulage company: accept material-delivery contracts, load sand or aggregate, drive a dump truck across a Sudanese environment, discharge the load at the assigned site, earn money, maintain vehicles, and grow the company.
 
-Do not work on anything outside this loop until it works.
+The first playable area is the connected Atbara–Ad-Damar–Abu Saffar region. Atbara is the launch focus. The intended driving feel combines demanding terrain and vehicle handling with practical mobile controls. This is a construction-material tipper game, not a generic freight-trucking game.
 
-## Working method
-1. Implement the smallest complete step that advances the playable loop. Do not add new documents, side experiments, or unrequested features.
-2. Do not ask the owner technical questions. Make the technical decision and record it in one concise line. Ask the owner only about: default starting language, UI direction, and real contract numbers.
-3. Never call anything working or complete unless it has actually been tested in Unity or on a phone. Otherwise label it: "Written, not tested".
-4. Every user-facing response must contain exactly five lines:
-   - Written: what changed.
-   - Actually executed: evidence with file:line.
-   - User test now: fewer than five steps.
-   - Waiting for: what is needed from the owner.
-   - Deferred: what was postponed and why.
-   No introductions and no repetition of completed work.
-5. Do not rewrite completed work or reopen settled decisions.
+Before planning or editing:
+1. Read `Assets/HeavyHaulers/Docs/PROJECT_CONTINUITY_HANDOFF.md`.
+2. Read the relevant linked project document(s) for the task.
+3. Inspect the current Git tree and branch state. The repository files are the source of truth; chat summaries and old commit checkpoints are not.
+4. Treat missing linked documents or assets as missing. Never invent their contents or claim they exist.
 
-## Stop-after-two-failures rule
-If the same repair fails twice, stop. State the likely root cause, what was tried, and what Unity evidence is needed. Do not repeat the same attempt and do not add a feature to distract from an unresolved defect.
+The continuity handoff contains the detailed product vision, approved scope, owner rules, implementation status, and recovery guidance. Keep it updated when a change materially affects project decisions or verified status.
 
-## Mandatory checks before every push
-- Run `python Tools/validate_unity_metadata.py` to validate metadata, GUIDs, asmdefs, and the final newline in every .meta file.
-- Check brace/parenthesis balance and semicolons in modified files.
-- Check missing `using` directives (including required Unity namespaces such as `UnityEngine.Rendering`) and verify every used built-in Unity module exists in `Packages/manifest.json`.
-- Never edit `Packages/manifest.json`, `packages-lock.json`, or `ProjectSettings` manually. Unity is authoritative for these files. Pull the user's current version before any work.
-- Never upload ZIP files, `ReviewPackages` directories, or `Library` directories.
+## 2. Source-of-truth and conflict handling
 
-## Always forbidden
-- Do not change physics, gearbox, brakes, suspension, truck identity, or the truck model unless explicitly requested.
-- Never invent specifications, prices, or locations. Put any test data in one file only and mark it `TEST_ONLY`.
-- Do not delete existing systems. Before creating a system, search for and extend the existing implementation (for example, `ContextAwareVehicleHUD`).
-- Never claim a test or build passed unless it was actually run.
+Use this precedence:
+1. The owner's latest explicit instruction.
+2. Current committed implementation and current approved project documents.
+3. The continuity handoff, read together with current source.
+4. Older README descriptions, mock-ups, historical notes, chat summaries, and assumptions.
 
-## UI rules
-- The authoritative reference is `Docs/HeavyHaulers_UI_Design_Book.html`; implement it as specified.
-- Arabic and English must use `PlayerTextLocalization`.
-- Language changes only in Settings.
-- The driving screen stays LTR and must never be mirrored.
-- Driving controls are contextual: show a control only when the truck has the corresponding equipment and its use is currently possible.
+Do not silently resolve a material conflict. State the exact conflicting sources and ask the owner only when the conflict blocks safe implementation. In particular, do not infer the starter truck from an old UI mock-up or an outdated instruction file; verify the current approved decision and implementation before changing truck identity or configuration.
 
-## Work order and exit gates
-1. Clean localization and drive the MAN TGS 8×4 in a test scene.
-2. Connect the complete gameplay loop through one Editor tool that generates the scenes.
-3. Implement UI in the design-book order, Workshop first.
-4. Android.
-5. Only after those gates: additional trucks, world expansion, and polish.
+Never claim that documentation, generator code, or a planned workflow proves a Unity scene, prefab, imported model, playable feature, APK, or device behavior exists.
 
-Do not advance to the next stage until the current stage's exit gate has been demonstrated in Unity or on a phone.
+## 3. Owner workflow and communication
 
-## Conflicts
-If a user request conflicts with these rules, flag the conflict in one line and carry out the user's explicit request.
+- Reply in Sudanese Arabic, directly and practically.
+- For coding tasks, give a short plan naming the files/steps, then execute without waiting for routine confirmation.
+- Ask only when a critical owner decision is required, materially different approaches exist, or an error remains unresolved after two attempts.
+- Do not ask the owner to repeat information already recorded in the handoff or current repository.
+- Code comments must be in English.
+- Keep changes focused. Do not add side experiments, speculative features, or unrelated documentation.
+- Do not rewrite completed work or reopen settled decisions without a concrete reason.
+- Do not claim success without evidence. Distinguish clearly between source written, source inspected, tests executed, and behavior verified.
+
+## 4. Branch and change safety
+
+- Make project changes only on the explicitly authorized working branch. The current handoff identifies `chatgpt-edits`; confirm that branch exists and use it unless the owner explicitly directs otherwise.
+- Never push changes to `main`, merge into `main`, or rewrite shared history unless the owner explicitly authorizes that exact operation.
+- Preserve existing user-authored work. Inspect the target file and branch before editing; do not overwrite unrelated changes.
+- Make coherent, reviewable commits with clear messages.
+- Do not upload ZIP archives, Unity `Library` folders, or temporary review-package directories.
+
+## 5. Unity and verification restrictions
+
+Do not run Unity, builds, tests, validators, import operations, or device checks unless the owner explicitly authorizes them. Static source inspection and Git operations are allowed.
+
+When verification is authorized:
+- Run only checks relevant to the change and report the exact command and outcome.
+- Do not say a test passed unless it actually ran and passed.
+- Do not treat editor generator code as proof that generated assets exist.
+- Do not hand-edit Unity-generated project settings or package lock files. Let Unity own those files.
+- Before a push, inspect the diff and ensure no unrelated or generated files are included.
+
+If the same repair fails twice, stop. Report the likely cause, what was tried, and the specific evidence needed next. Do not repeat the same failed approach.
+
+## 6. Product and gameplay guardrails
+
+- Preserve the approved MVP: a connected player journey from menu and career setup through company hub, garage/workshop/contracts, loading, driving, physical discharge, reward, save, and continue.
+- Prioritize a small, complete, playable first release over breadth.
+- Construction materials and physical payload constraints matter: material identity, volume, mass, density, body capacity, and delivery progress must remain consistent.
+- The world should read as Sudanese and construction-oriented, with believable settlements, quarries, stockpiles, workshops, job sites, and varied roads.
+- Do not invent vehicle specifications, prices, contract values, locations, licensing claims, or technical facts. Mark temporary test data clearly and keep it isolated as required by the relevant project docs.
+- Do not change truck identity, physics, gearbox, brakes, suspension, or other settled vehicle behavior unless explicitly requested.
+- Extend existing systems where practical. Search for the current implementation before introducing a parallel system.
+- Defer features outside the approved MVP unless the owner changes scope.
+
+## 7. UI, localization, and controls
+
+- Use `Docs/HeavyHaulers_UI_Design_Book.html` as the visual reference where it is consistent with the current approved gameplay and implementation.
+- Support Arabic and English through the project's localization system; do not scatter hard-coded user-facing strings through gameplay code.
+- Keep the driving interface LTR and do not mirror driving controls for Arabic.
+- Show contextual controls only when the active truck has the relevant equipment and the action is currently possible.
+- Keep UI values data-driven. Do not hard-code illustrative mock-up values as production specifications or live values.
+
+## 8. Task completion report
+
+Keep the final report concise and factual. Include:
+- What changed and the exact files.
+- Commit and branch, with a link when available.
+- What was actually checked or executed, and what was not.
+- Any unresolved conflict, dependency, or owner decision.
+
+Do not use a fixed response template when it would hide important context. Never imply that unrun Unity checks, builds, tests, or device validation succeeded.
