@@ -830,8 +830,19 @@ public sealed class DAF1600F218Setup : EditorWindow
         if (prefab == null)
             throw new Exception("The DAF prefab is unavailable. Build the prefab first.");
 
-        // Keep unrelated open scenes untouched; only replace the generated DAF test scene.
-        Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+        // Unity forbids NewSceneMode.Additive when an untitled scene is currently open.
+        bool hasUntitledOpenScene = false;
+        for (int i = 0; i < EditorSceneManager.sceneCount; i++)
+        {
+            if (string.IsNullOrEmpty(EditorSceneManager.GetSceneAt(i).path))
+            {
+                hasUntitledOpenScene = true;
+                break;
+            }
+        }
+
+        NewSceneMode mode = hasUntitledOpenScene ? NewSceneMode.Single : NewSceneMode.Additive;
+        Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, mode);
         EditorSceneManager.SetActiveScene(scene);
         try
         {
