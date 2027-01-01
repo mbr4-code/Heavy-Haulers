@@ -30,6 +30,7 @@ namespace HeavyHaulers.Vehicle
         private TruckAudioController audioController;
 
         public bool HasVerifiedRealisticSelector => vehicle != null && vehicle.HasVerifiedGearboxShiftPattern;
+        public TruckVehicleController Vehicle => vehicle;
 
         [Header("Feedback")]
         [SerializeField] private Text gearStatusText;
@@ -89,7 +90,7 @@ namespace HeavyHaulers.Vehicle
             handleRect.sizeDelta = new Vector2(42f, 42f);
 
             Image handleImage = handleObject.GetComponent<Image>();
-            handleImage.sprite = Resources.GetBuiltinResource<Sprite>("UI/Skin/Knob.psd");
+            handleImage.sprite = Resources.GetBuiltinResource<Sprite>("UI/Skin/UISprite.psd");
             handleImage.color = Color.white;
             handleImage.raycastTarget = true;
 
@@ -151,9 +152,9 @@ namespace HeavyHaulers.Vehicle
             if (transmissionModeButton != null)
                 transmissionModeButton.interactable = vehicle.SpeedKph <= 1f;
             if (gearUpButton != null)
-                gearUpButton.interactable = !vehicle.IsEasyMode;
+                gearUpButton.interactable = !vehicle.IsEasyMode && vehicle.HasVerifiedManualOverride;
             if (gearDownButton != null)
-                gearDownButton.interactable = !vehicle.IsEasyMode;
+                gearDownButton.interactable = !vehicle.IsEasyMode && vehicle.HasVerifiedManualOverride;
         }
 
         public void ApplySteering(float value)
@@ -212,9 +213,16 @@ namespace HeavyHaulers.Vehicle
         private void HandleSelectReverse() => SelectReverse();
         private void HandleSelectNeutral() => SelectNeutral();
 
+        public bool SelectGear(int gear)
+        {
+            bool selected = vehicle != null && !vehicle.IsEasyMode && vehicle.TrySetGear(gear);
+            RefreshFeedback();
+            return selected;
+        }
+
         public bool ShiftUp()
         {
-            if (vehicle == null || vehicle.Profile == null)
+            if (vehicle == null || vehicle.Profile == null || vehicle.IsEasyMode || !vehicle.HasVerifiedManualOverride)
                 return false;
 
             int target = vehicle.CurrentGear < 1
@@ -227,7 +235,7 @@ namespace HeavyHaulers.Vehicle
 
         public bool ShiftDown()
         {
-            if (vehicle == null)
+            if (vehicle == null || vehicle.IsEasyMode || !vehicle.HasVerifiedManualOverride)
                 return false;
 
             int target = vehicle.CurrentGear > 1 ? vehicle.CurrentGear - 1 : 0;

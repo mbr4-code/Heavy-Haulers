@@ -1,0 +1,49 @@
+name: Claude review ZIP
+on:
+  push:
+    branches:
+      - chatgpt-edits
+    paths-ignore:
+      - ".github/workflows/claude-review-zip.yml"
+      - "ReviewPackages/**"
+      - "Assets/HeavyHaulers/Docs/CLAUDE_REVIEW_CHECKPOINT.md"
+      - "Assets/HeavyHaulers/Docs/CLAUDE_REVIEW_PACKAGE_README.md"
+permissions:
+  contents: read
+concurrency:
+  group: claude-review-zip-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out reviewed branch
+        uses: actions/checkout@v4
+        with:
+          ref: chatgpt-edits
+          fetch-depth: 0
+      - name: Create sanitized review archive
+        run: |
+          mkdir -p package-root
+          git archive --format=tar HEAD | tar -xf - -C package-root
+          find package-root -type d \( -name ReviewPackages -o -name Library -o -name Temp \) -prune -exec rm -rf {} +
+          find package-root -type f -name '*.zip' -delete
+          SOURCE_SHA="$(git rev-parse HEAD)"
+          printf 'Branch: %s\nCommit: %s\n' "$GITHUB_REF_NAME" "$SOURCE_SHA" > package-root/REVIEW_PACKAGE_INFO.txt
+          cd package-root
+          zip -qr ../Heavy-Haulers-Claude-Review.zip .
+          cd ..
+          sha256sum Heavy-Haulers-Claude-Review.zip > Heavy-Haulers-Claude-Review.zip.sha256
+          if unzip -Z1 Heavy-Haulers-Claude-Review.zip | grep -E '(^|/)(ReviewPackages|Library|Temp)(/|$)|\.zip$'; then
+            echo "Review archive contains a forbidden directory or nested ZIP."
+            exit 1
+          fi
+      - name: Upload review archive artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Heavy-Haulers-Claude-Review
+          path: |
+            Heavy-Haulers-Claude-Review.zip
+            Heavy-Haulers-Claude-Review.zip.sha256
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,22 @@
+{
+  "name": "HeavyHaulers.Tests",
+  "rootNamespace": "HeavyHaulers.Tests",
+  "references": [
+    "HeavyHaulers.Runtime",
+    "HeavyHaulers.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

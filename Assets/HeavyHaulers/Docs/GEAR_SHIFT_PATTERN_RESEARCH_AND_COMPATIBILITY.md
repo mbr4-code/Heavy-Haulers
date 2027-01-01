@@ -250,7 +250,7 @@ The first runtime slice now separates the player's driving mode from the install
 
 - Added TruckDrivingMode (Realistic, Easy) and EasyDriveProfile (Economy, HighPerformance) as separate concepts.
 - Preserved existing serialized scene values with FormerlySerializedAs("automaticTransmission"); old scenes retain their prior assist-mode selection when migrated.
-- REALISTIC requires the existing clutch input before a gear change and keeps manual gear engagement under direct player control. EASY provides clutch assistance and internal gear selection while retaining the same gear count and ratios.
+- REALISTIC uses the installed gearbox's actual clutch requirement: clutch input is required only when that gearbox physically has a clutch. EASY provides clutch assistance only for clutch-equipped gearboxes and internally selects gears while retaining the same gear count and ratios.
 - EASY shift strategy uses the active truck profile's idle, peak-torque and redline RPM, plus throttle demand, payload fraction and uphill demand. Economy and High Performance apply different shift bands; these are game-assist calibrations, not factory shift points.
 - EASY disables the legacy generic gear-up/gear-down controls. The input component exposes a Forward selector method alongside Neutral and Reverse for wiring to the approved D/N/R-style EASY interface.
 - Mode labels use REALISTIC and EASY. Economy / High Performance profile state is exposed through the vehicle controller for later HUD wiring.
@@ -258,6 +258,20 @@ The first runtime slice now separates the player's driving mode from the install
 
 **Implementation boundary:** source-code foundation only. The new UI layout, visible profile selector, real gearbox gate, range/splitter controls and touch-drag resolver remain pending the next UI design reference and verified per-gearbox data. No Unity compile, scene wiring, build, gameplay test or device test was run.
 
-### Physical clutch independence
 
-The runtime controller now stores whether the installed gearbox physically requires a clutch separately from REALISTIC/EASY. REALISTIC does not automatically imply a manual gearbox: a gearbox configured without a clutch bypasses clutch-pedal gating and clutch torque coupling in both modes. EASY adds clutch assistance only when the installed gearbox actually has a clutch. The workshop/gearbox fitment integration must call ConfigureInstalledGearboxClutch with a source-backed value whenever a confirmed gearbox assembly is applied. The six currently selected launch configurations remain manual and retain the default clutch-required setting; no automatic/AMT fitment is inferred.
+## 14. Workshop integration — physical clutch requirement
+
+- Added TruckGearboxClutchRequirement (Unspecified / RequiresClutch / NoClutch) to workshop gearbox options.
+- Applying a configured gearbox now requires an explicit clutch-control value and passes it to TruckVehicleController.ConfigureInstalledGearboxClutch. An unspecified value is rejected rather than inferred.
+- The current DAF and Ural gearbox options are marked RequiresClutch, and restoring the current fleet factory configuration restores the clutch-required state. The currently selected six launch trucks remain manual; no automatic/AMT gearbox is being claimed.
+- REALISTIC applies clutch-pedal gating only when the installed gearbox physically requires a clutch. EASY assists the clutch only on clutch-equipped gearboxes. Both modes retain the same gearbox ratios and pass gear changes through TrySetGear safety validation.
+- EASY Neutral is now held explicitly: throttle input alone cannot engage first gear. Forward must be selected through the EASY selector; Neutral and Reverse remain separate selector actions. Reverse-speed and raised-dump-body validation still applies.
+
+## 15. Data-driven selector pattern foundation
+
+- Added TruckGearboxShiftPatternDefinition with selector topology, evidence status/source, normalized lever positions and tracks, neutral-corridor geometry, range-control method, range/splitter labels, reverse-lock and manual-override flags.
+- Pattern definitions are stored on the selected TruckWorkshopPart and rebound to TruckVehicleController when the gearbox assembly changes. A pattern whose gearbox ID does not match the selected assembly is rejected.
+- The runtime exposes HasVerifiedGearboxShiftPattern / HasVerifiedRealisticSelector. A pattern is eligible for a REALISTIC gate only when its evidence is Verified and all position, track, neutral, range and splitter references pass validation. Unverified or provisional patterns cannot be treated as usable selector layouts.
+- No pattern has been assigned to the launch fleet in this batch. Existing research still contains unresolved exact-build gates; this schema deliberately prevents guessed H-patterns or range controls from appearing as final.
+- This is data/runtime plumbing only. The visual gate renderer, constrained touch-path resolver, knob-switch widget and range/splitter HUD remain pending verified pattern data and the owner's next UI design reference.
+- Legacy generic gear-up/gear-down buttons are now usable only when the active verified gearbox pattern explicitly declares a genuine manual-override control. They remain disabled in EASY and for all currently unverified selector configurations; no +/- control is invented for the launch fleet.

@@ -1,0 +1,34 @@
+name: Heavy Haulers Repository Validation
+
+on:
+  push:
+    branches:
+      - chatgpt-edits
+    paths:
+      - "Assets/**"
+      - "Packages/**"
+      - "ProjectSettings/**"
+      - "Tools/**"
+      - ".github/workflows/heavy-haulers-android-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: heavy-haulers-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-validation:
+    name: Static Unity project validation (no Unity account)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install metadata validation dependency
+        run: python3 -m pip install --user --disable-pip-version-check PyYAML
+
+      - name: Validate Unity metadata, GUIDs and assembly definitions
+        run: python3 Tools/validate_unity_metadata.py

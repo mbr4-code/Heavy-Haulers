@@ -1,0 +1,103 @@
+{
+  "region": "Atbara–Ad-Damar–Abu Saffar, River Nile State, Sudan",
+  "coordinate_reference": {
+    "source_vectors": "EPSG:4326",
+    "runtime_horizontal": "EPSG:32636",
+    "vertical_datum": "EGM2008 (EPSG:3855)",
+    "unity_axes": {
+      "x": "UTM easting metres",
+      "y": "elevation metres relative to origin",
+      "z": "UTM northing metres"
+    }
+  },
+  "origin": {
+    "latitude": 17.735,
+    "longitude": 33.9,
+    "elevation_metres": 370.470001220703,
+    "elevation_sampled_from": "Temp/AtbaraGIS/processed/atbara_ad_damar_abu_saffar_fabdem_v1-2.tif",
+    "confirmation_required_before_production": true
+  },
+  "elevation_raster": {
+    "file": "Temp/AtbaraGIS/processed/atbara_ad_damar_abu_saffar_fabdem_v1-2.tif",
+    "width": 1801,
+    "height": 2053,
+    "bands": 1,
+    "coordinate_system": "GEOGCRS[\"WGS 84\",\n    ENSEMBLE[\"World Geodetic System 1984 ensemble\",\n        MEMBER[\"World Geodetic System 1984 (Transit)\"],\n        MEMBER[\"World Geodetic System 1984 (G730)\"],\n        MEMBER[\"World Geodetic System 1984 (G873)\"],\n        MEMBER[\"World Geodetic System 1984 (G1150)\"],\n        MEMBER[\"World Geodetic System 1984 (G1674)\"],\n        MEMBER[\"World Geodetic System 1984 (G1762)\"],\n        MEMBER[\"World Geodetic System 1984 (G2139)\"],\n        MEMBER[\"World Geodetic System 1984 (G2296)\"],\n        ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n            LENGTHUNIT[\"metre\",1]],\n        ENSEMBLEACCURACY[2.0]],\n    PRIMEM[\"Greenwich\",0,\n        ANGLEUNIT[\"degree\",0.0174532925199433]],\n    CS[ellipsoidal,2],\n        AXIS[\"geodetic latitude (Lat)\",north,\n            ORDER[1],\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        AXIS[\"geodetic longitude (Lon)\",east,\n            ORDER[2],\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n    USAGE[\n        SCOPE[\"Horizontal component of 3D system.\"],\n        AREA[\"World.\"],\n        BBOX[-90,-180,90,180]],\n    ID[\"EPSG\",4326]]",
+    "processing_note": "Source DEM retained unchanged; Unity-ready Float32 heightmap is reprojected to metric UTM zone 36N before export."
+  },
+  "unity_heightmap": {
+    "file": "Temp/AtbaraGIS/unity_import/terrain/atbara_heightmap_float32.raw",
+    "header_file": "Temp/AtbaraGIS/unity_import/terrain/atbara_heightmap_float32.hdr",
+    "width": 2049,
+    "height": 2049,
+    "geotransform": [
+      568789.387552336,
+      26.0300083259001,
+      0,
+      1992791.69086807,
+      0,
+      -30.9207625784179
+    ],
+    "coordinate_reference": "EPSG:32636",
+    "bounds_utm_metres": {
+      "min_easting": 568789.387552336,
+      "max_easting": 622124.8746121053,
+      "max_northing": 1992791.69086807,
+      "min_northing": 1929435.0483448918
+    },
+    "coordinate_system": "PROJCRS[\"WGS 84 / UTM zone 36N\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"degree\",0.0174532925199433]],\n        ID[\"EPSG\",4326]],\n    CONVERSION[\"UTM zone 36N\",\n        METHOD[\"Transverse Mercator\",\n            ID[\"EPSG\",9807]],\n        PARAMETER[\"Latitude of natural origin\",0,\n            ANGLEUNIT[\"Degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",33,\n            ANGLEUNIT[\"Degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"Scale factor at natural origin\",0.9996,\n            SCALEUNIT[\"unity\",1],\n            ID[\"EPSG\",8805]],\n        PARAMETER[\"False easting\",500000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",0,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"(E)\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1]],\n        AXIS[\"(N)\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1]],\n    ID[\"EPSG\",32636]]",
+    "minimum_elevation_metres": 338,
+    "maximum_elevation_metres": 469.842,
+    "no_data_value": -9999,
+    "sample_format": "IEEE Float32 little-endian ENVI",
+    "resampling": "Bilinear; 2049 x 2049 samples",
+    "vertical_datum": "EGM2008 (EPSG:3855)"
+  },
+  "vector_layers": [
+    {
+      "source_layer": "points",
+      "file": "Temp/AtbaraGIS/unity_import/vectors/00_points.geojson",
+      "coordinate_reference": "EPSG:4326"
+    },
+    {
+      "source_layer": "lines",
+      "file": "Temp/AtbaraGIS/unity_import/vectors/01_lines.geojson",
+      "coordinate_reference": "EPSG:4326"
+    },
+    {
+      "source_layer": "multilinestrings",
+      "file": "Temp/AtbaraGIS/unity_import/vectors/02_multilinestrings.geojson",
+      "coordinate_reference": "EPSG:4326"
+    },
+    {
+      "source_layer": "multipolygons",
+      "file": "Temp/AtbaraGIS/unity_import/vectors/03_multipolygons.geojson",
+      "coordinate_reference": "EPSG:4326"
+    },
+    {
+      "source_layer": "other_relations",
+      "file": "Temp/AtbaraGIS/unity_import/vectors/04_other_relations.geojson",
+      "coordinate_reference": "EPSG:4326"
+    }
+  ],
+  "attribution_file": "Temp/AtbaraGIS/processed/ATTRIBUTION.txt",
+  "source_licences": {
+    "OpenStreetMap": "ODbL 1.0",
+    "FABDEM": "CC BY-NC-SA 4.0"
+  },
+  "launch_area": {
+    "area_id": "atbara_north_bank_mvp",
+    "display_name_ar": "عطبرة - الضفة الشمالية",
+    "display_name_en": "Atbara North Bank",
+    "approval_status": "approved_concept_pending_georeferenced_boundary",
+    "southern_bank": "excluded_from_launch_scope_retained_for_future_expansion",
+    "geometry_type": "Polygon",
+    "coordinate_reference": "EPSG:4326",
+    "boundary_file": null,
+    "boundary_status": "pending_digitization_from_georeferenced_gis_sources",
+    "vector_clip_applied": false,
+    "terrain_clip_applied": false,
+    "playable_world_activation_allowed": false,
+    "note": "The north-bank launch scope is approved conceptually. The full acquisition coverage remains source/preparation data, not a playable boundary, until a connected georeferenced polygon is digitized and reviewed."
+  }
+}

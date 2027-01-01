@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 1,
+  "catalogStatus": "reference-data-draft",
+  "units": {
+    "power": "kW",
+    "torque": "Nm",
+    "displacement": "L",
+    "speed": "km/h",
+    "mass": "kg",
+    "volume": "m3"
+  },
+  "rules": [
+    "Factory specifications, game design choices, and unverified values are stored separately.",
+    "Do not treat body volume as legal payload mass.",
+    "Do not invent torque curves, gear ratios, axle ratios, braking performance, or fuel consumption.",
+    "Performance curves must be populated only from verified engine data or explicitly labeled game-tuning targets."
+  ],
+  "vehicles": [
+    {
+      "id": "daf-1600-f218",
+      "displayName": "DAF 1600 F218",
+      "drive": "4x2",
+      "bodyVolumeM3": 6,
+      "engine": {
+        "family": "DAF 615",
+        "variants": [
+          "DF615 naturally aspirated",
+          "DTD615 turbocharged"
+        ],
+        "displacementL": 6.17,
+        "cylinderCount": 6,
+        "power": {
+          "DF615_DIN_PS": 126,
+          "DF615_mechanicalHp_approx": 124.3,
+          "DTD615_DIN_PS": 136,
+          "DTD615_mechanicalHp_approx": 134.1
+        },
+        "torqueNm": null,
+        "torqueCurve": null,
+        "torqueByVariant": {
+          "DF615": {
+            "torqueNm": 382.46,
+            "peakRpm": 1400,
+            "sourceUnit": "39 mkg"
+          },
+          "DTD615": {
+            "torqueNm": 451.1,
+            "peakRpm": 1500,
+            "sourceUnit": "46 mkg"
+          }
+        }
+      },
+      "transmission": {
+        "model": null,
+        "forwardGears": null,
+        "ratios": null,
+        "finalDriveRatio": null
+      },
+      "dimensions": {
+        "overallLengthMm": null,
+        "wheelbaseMm": null
+      },
+      "gamePerformance": {
+        "topSpeedKmh": null,
+        "acceleration0To60Sec": null,
+        "fuelLitresPer100Km": null,
+        "loadedBrakeDistance100To0M": null,
+        "gradeabilityPercent": null
+      },
+      "confidence": "DAF F1600 family options are now exposed in the workshop for prototype testing. This does not establish the selected F218 serial build or prove every engine/gearbox/axle combination is interchangeable. Exact mounting interfaces, axle code and full engine torque curve remain unverified.",
+      "sources": [
+        "https://www.oudedaftechniek.nl/wp-content/uploads/2021/05/Daf-F-1600-DF-DTD-Instructieboekje.pdf"
+      ],
+      "factoryConfigurationOptions": {
+        "engines": [
+          {
+            "id": "daf-engine-df615",
+            "model": "DF615",
+            "displacementL": 6.17,
+            "cylinders": 6,
+            "aspiration": "naturally aspirated",
+            "ratedPowerDIN_PS": 126,
+            "ratedPowerMechanicalHp": 124.3,
+            "peakTorqueNm": 382.46,
+            "peakTorqueRpm": 1400,
+            "redlineRpm": 2600,
+            "clutchDiameterMm": 310,
+            "source": "DAF F1600 DF/DTD factory instruction book, May 1971",
+            "fitmentStatus": "F1600-family option; exact F218 engine serial unconfirmed"
+          },
+          {
+            "id": "daf-engine-dtd615",
+            "model": "DTD615",
+            "displacementL": 6.17,
+            "cylinders": 6,
+            "aspiration": "turbocharged",
+            "ratedPowerDIN_PS": 136,
+            "ratedPowerMechanicalHp": 134.1,
+            "peakTorqueNm": 451.1,
+            "peakTorqueRpm": 1500,
+            "redlineRpm": 2800,
+            "clutchDiameterMm": 350,
+            "source": "DAF F1600 DF/DTD factory instruction book, May 1971",
+            "fitmentStatus": "F1600-family option; exact F218 engine serial and turbo plumbing unconfirmed"
+          }
+        ],
+        "gearboxes": [
+          {
+            "id": "daf-gearbox-ak5-35-2",
+            "model": "AK5-35/2",
+            "forwardGears": 5,
+            "forwardRatios": [
+              7.65,
+              4.03,
+              2.26,
+              1.42,
+              1
+            ],
+            "reverseRatio": 6.86,
+            "source": "DAF F1600 DF/DTD factory instruction book, May 1971",
+            "fitmentStatus": "family-level selector; exact F218 gearbox code unconfirmed"
+          },
+          {
+            "id": "daf-gearbox-s5-35-2",
+            "model": "S5-35/2",
+            "forwardGears": 5,
+            "forwardRatios": [
+              7.65,
+              4.03,
+              2.26,
+              1.42,
+              1
+            ],
+            "reverseRatio": 6.86,
+            "source": "DAF F1600 DF/DTD factory instruction book, May 1971",
+            "fitmentStatus": "family-level selector; exact F218 gearbox code unconfirmed"
+          }
+        ],
+        "rearAxles": [
+          {
+            "id": "daf-axle-1635-ts",
+            "model": "1635 TS",
+            "runtimeEffect": "saved selector only; no differential internals or axle visuals changed",
+            "source": "DAF F1600 parts reference",
+            "fitmentStatus": "exact F218 axle serial unconfirmed"
+          },
+          {
+            "id": "daf-axle-1635-ss",
+            "model": "1635 SS",
+            "runtimeEffect": "saved selector only; no differential internals or axle visuals changed",
+            "source": "DAF F1600 parts reference",
+            "fitmentStatus": "exact F218 axle serial unconfirmed"
+          }
+        ],
+        "finalDriveRatios": [
+          5.14,
+          5.72,
+          6.33
+        ],
+        "finalDriveSource": "DAF F1600 DF/DTD factory instruction book, May 1971",
+        "torqueCurveStatus": "full measured curve unavailable; runtime uses provisional single-peak curve shape"
+      }
+    },
+    {
+      "id": "toyota-da116-1976",
+      "displayName": "Toyota DA116",
+      "drive": "4x2",
+      "bodyVolumeM3": 6,
+      "engine": {
+        "model": "Toyota 2D diesel",
+        "displacementL": 6.494,
+        "cylinderCount": 6,
+        "powerKw": null,
+        "torqueNm": null,
+        "torqueCurve": null
+      },
+      "transmission": {
+        "model": "5-speed manual (catalog option 5F)",
+        "forwardGears": 5,
+        "ratios": null,
+        "finalDriveRatio": null
+      },
+      "dimensions": {
+        "wheelbaseMm": 4500,
+        "overallLengthMm": null
+      },
+      "gamePerformance": {
+        "topSpeedKmh": null,
+        "acceleration0To60Sec": null,
+        "fuelLitresPer100Km": null,
+        "loadedBrakeDistance100To0M": null,
+        "gradeabilityPercent": null
+      },
+      "confidence": "2D engine and 5-speed transmission supported by Toyota DA116 catalog references; exact year/market variant and performance ratings need confirmation",
+      "sources": [
+        "https://penza.japancars.ru/index.php?area=GR&blk_id=4712&cat=821210&mdf_id=15226&pn=1740176030&route=catalog%2Ftoyota",
+        "https://www.megagasket.com/images/catalog/Mega_Gaskets_Catalog_2020-21_v20-0313.pdf"
+      ]
+    },
+    {
+      "id": "ural-next-55571-5121-74",
+      "displayName": "Ural NEXT 55571-5121-74",
+      "drive": "6x6",
+      "bodyVolumeM3": [
+        8,
+        8.5,
+        10,
+        11.5
+      ],
+      "engine": {
+        "model": "YaMZ-53613-10",
+        "displacementL": 6.65,
+        "cylinderCount": 6,
+        "powerHp": 310,
+        "torqueNm": 1226,
+        "torqueCurve": null
+      },
+      "transmission": {
+        "modelOptions": [
+          "ZF 9S1310TO mechanical 9-speed",
+          "KP-1105 mechanical 5-speed"
+        ],
+        "forwardGears": [
+          9,
+          5
+        ],
+        "factoryDefaultConfiguration": "ZF 9S1310TO mechanical 9-speed",
+        "workshopSelectable": true,
+        "workshopSlot": "gearbox-assembly",
+        "ratiosByOption": {
+          "ZF 9S1310TO": null,
+          "KP-1105": null
+        },
+        "reverseRatiosByOption": {
+          "ZF 9S1310TO": null,
+          "KP-1105": null
+        },
+        "ratioDataStatus": "Individual forward and reverse ratios are not yet sourced for either exact gearbox option. The workshop currently changes the actual forward gear count and records the selected factory option; provisional ratio spacing remains in effect until verified ratios are added."
+      },
+      "dimensions": {
+        "overallLengthMm": null,
+        "wheelbaseMm": null
+      },
+      "gamePerformance": {
+        "topSpeedKmh": null,
+        "acceleration0To60Sec": null,
+        "fuelLitresPer100Km": null,
+        "loadedBrakeDistance100To0M": null,
+        "gradeabilityPercent": null
+      },
+      "confidence": "Approved sixth launch truck. The game selects the factory-listed ZF 9S1310TO 9-speed option; KP-1105 5-speed remains an alternative. Factory page payload is 10,000 kg for the selected reference; do not replace it with 11,200 kg dealer/build variants. Factory body pairings are 8 m3 and 10 m3 buckets plus 8.5 m3 and 11.5 m3 boxes. Torque peak is 125 kgf.m at 1,300-1,600 rpm; this is not a full torque curve. Transfer case High 1.04 / Low 2.15 and drive axle ratio 7.49 are distinct stages. 300+180 L requires the auxiliary tank. Production model/prefab, body meshes and tare masses, gear ratios, transfer controls, axle geometry and calibrated torque curve remain to be integrated. Factory RDR No.1184 (2016) documents an 8 m3 bucket without a tailgate; its unloaded tipping angle is not specified in the extracted factory table, so the game falls back to the prefab's explicitly game-tuned default angle for that option. The same document describes gearbox-PTO hydraulic pump alternatives and remote electro-pneumatic cab controls. Both factory-listed gearbox options are available as mutually exclusive workshop configurations: ZF 9S1310TO 9-speed is the default, KP-1105 5-speed can replace it in the gearbox-assembly slot. The runtime changes the forward gear count on installation. Exact gear/reverse ratios and build-specific mounting details remain unverified and are not fabricated.",
+      "sources": [
+        "https://uralaz.ru/models/ural-next/ural-next-samosval/?modif=9937",
+        "https://www.ural.apksouz.ru/products/avtomobili-ural/ural-next/ural-next-samosval-55571-5121-74",
+        "https://shop.uralaz.ru/upload/iblock/206/8rdllnfd5nirsqqcfghn5q249yl1tmxv.pdf",
+        "https://shop.uralaz.ru/upload/iblock/985/3skztedw7utmmev2gg255sri0g2kmwqq.pdf"
+      ],
+      "transferCase": {
+        "type": "Two-speed transfer case with inter-axle differential",
+        "highRangeRatio": 1.04,
+        "lowRangeRatio": 2.15,
+        "driveAxleRatio": 7.49,
+        "ratioNote": "7.49 is the drive axle ratio; it is not the transfer-case ratio."
+      },
+      "factoryPerformance": {
+        "maximumSpeedKmh": 85,
+        "maximumTorqueRpmRange": [
+          1300,
+          1600
+        ],
+        "maximumTorqueKgfm": 125
+      },
+      "differentialLocks": {
+        "interAxle": true,
+        "interWheelMiddleAxle": true,
+        "interWheelRearAxle": true,
+        "frontInterWheel": false
+      },
+      "brakes": {
+        "architecture": "Pneumatic service brakes",
+        "abs": true,
+        "parkingBrake": "Pneumatic control"
+      },
+      "factoryEquipment": [
+        "SCR",
+        "14ТС-10Е4 engine preheater",
+        "heated fuel filters",
+        "heated fuel intake",
+        "auxiliary fuel tank when fitted"
+      ],
+      "dumpBodyOptions": [
+        {
+          "configurationId": "bucket-8-tailgate",
+          "bodyType": "Bucket",
+          "capacityM3": 8,
+          "tailgate": true,
+          "exhaustGasHeated": true,
+          "maximumUnloadedTippingAngleDegrees": 55
+        },
+        {
+          "configurationId": "bucket-8-no-tailgate",
+          "bodyType": "Bucket",
+          "capacityM3": 8,
+          "tailgate": false,
+          "exhaustGasHeated": true,
+          "maximumUnloadedTippingAngleDegrees": null
+        },
+        {
+          "configurationId": "bucket-10-tailgate",
+          "bodyType": "Bucket",
+          "capacityM3": 10,
+          "tailgate": true,
+          "exhaustGasHeated": true,
+          "maximumUnloadedTippingAngleDegrees": 55
+        },
+        {
+          "configurationId": "box-8_5-tailgate",
+          "bodyType": "Box",
+          "capacityM3": 8.5,
+          "tailgate": true,
+          "exhaustGasHeated": true,
+          "maximumUnloadedTippingAngleDegrees": 50
+        },
+        {
+          "configurationId": "box-11_5-tailgate",
+          "bodyType": "Box",
+          "capacityM3": 11.5,
+          "tailgate": true,
+          "exhaustGasHeated": true,
+          "maximumUnloadedTippingAngleDegrees": 50
+        }
+      ],
+      "factoryHydraulicSystem": {
+        "pumpDrivenByGearboxPto": true,
+        "documentedPumpOptions": [
+          "GP1-036-4",
+          "HPLH-32",
+          "Q-34L"
+        ],
+        "control": "Remote electro-pneumatic controls in driver cab",
+        "cylinder": "Telescopic lift cylinder with retarder",
+        "additionalComponents": [
+          "Hydraulic directional valve",
+          "Lift-angle limiting valve",
+          "Oil reservoir with filter"
+        ],
+        "pumpSelectionNote": "Factory lists alternatives for this model family; no single pump is selected without build-sheet evidence."
+      },
+      "dumpBodyHeating": {
+        "type": "Exhaust-gas heating",
+        "manualSummerWinterDiverter": true
+      }
+    },
+    {
+      "id": "shacman-f3000",
+      "displayName": "Shacman F3000",
+      "drive": "6x4",
+      "bodyVolumeM3": 16,
+      "engine": {
+        "model": "Weichai WP10.380E22",
+        "displacementL": 9.726,
+        "powerKw": 279,
+        "powerHp": 380,
+        "torqueNm": 1600,
+        "torqueRpmRange": [
+          1200,
+          1600
+        ],
+        "torqueCurve": null
+      },
+      "transmission": {
+        "modelOptions": [
+          "FAST 10JSD180",
+          "FAST 12JSD200T-B",
+          "FAST 12JSD200T-B + QH50 (SX3255DT404 reference build)"
+        ],
+        "forwardGears": [
+          10,
+          12
+        ],
+        "ratios": null,
+        "finalDriveRatio": null
+      },
+      "dimensions": {
+        "overallLengthMm": null,
+        "wheelbaseMm": null
+      },
+      "gamePerformance": {
+        "topSpeedKmh": null,
+        "acceleration0To60Sec": null,
+        "fuelLitresPer100Km": null,
+        "loadedBrakeDistance100To0M": null,
+        "gradeabilityPercent": null
+      },
+      "confidence": "engine rating is documented; gearbox and axle ratios differ between published 6x4 variants and must be selected against the exact game reference configuration The approved launch game configuration is 16 m3 only; do not expose an 18 m3 Shacman body. Manufacturer SX3255DT404 reference lists the 12JSD200T-B + QH50 suffix, 430 mm diaphragm clutch, 16T rear axle ratio 5.262, 850x300 frame, multi-leaf springs, 400 L tank and 12.00R20 tyres; exact game variant component interfaces remain to be verified.",
+      "sources": [
+        "https://www.shacman.co/shacman-f3000-6x4-u-shape-dump-truck-380hp/",
+        "https://hsg.com.my/product/shacman-4/",
+        "https://www.shacmantruks.com/products/shacman-f3000-6x4-tipper-truck-enhanced-version/",
+        "https://www.shacman-truck.com/dump-truck/shacman-f3000-6x4-dump-truck.html"
+      ]
+    },
+    {
+      "id": "renault-kerax-380-34",
+      "displayName": "Renault Kerax 380.34",
+      "drive": "6x4",
+      "bodyVolumeM3": 16,
+      "engine": {
+        "model": "Renault DXi 11",
+        "displacementL": 10.8,
+        "cylinderCount": 6,
+        "powerKw": 279,
+        "powerHp": 380,
+        "torqueNm": 1800,
+        "torquePeakRpm": 1150,
+        "torqueCurve": null
+      },
+      "transmission": {
+        "model": "ZF 16S",
+        "forwardGears": 16,
+        "reverseGears": 2,
+        "ratios": null,
+        "finalDriveRatio": null
+      },
+      "dimensions": {
+        "overallLengthMm": null,
+        "wheelbaseMm": null
+      },
+      "gamePerformance": {
+        "topSpeedKmh": null,
+        "acceleration0To60Sec": null,
+        "fuelLitresPer100Km": null,
+        "loadedBrakeDistance100To0M": null,
+        "gradeabilityPercent": null
+      },
+      "confidence": "published Kerax 380.34 6x4 specification; exact subvariant, axle ratio and full gear-ratio table still need confirmation",
+      "sources": [
+        "https://gruzovikpress.ru/article/9845-samosval-renault-kerax-380-34-6x4-hd-2010-goda-assimilirovanniy-frantsuz/",
+        "https://es.scribd.com/document/425417912/kerax-380"
+      ]
+    },
+    {
+      "id": "hino-700-zs-4041",
+      "displayName": "Hino 700 ZS 4041",
+      "drive": "6x4",
+      "bodyVolumeM3": 18,
+      "engine": {
+        "model": "Hino E13C-YR",
+        "displacementL": 12.913,
+        "cylinderCount": 6,
+        "powerKw": null,
+        "powerHp": null,
+        "torqueNm": null,
+        "torqueCurve": null
+      },
+      "transmission": {
+        "model": null,
+        "forwardGears": null,
+        "ratios": null,
+        "finalDriveRatio": null
+      },
+      "dimensions": {
+        "overallLengthMm": null,
+        "wheelbaseMm": null
+      },
+      "gamePerformance": {
+        "topSpeedKmh": null,
+        "acceleration0To60Sec": null,
+        "fuelLitresPer100Km": null,
+        "loadedBrakeDistance100To0M": null,
+        "gradeabilityPercent": null
+      },
+      "confidence": "engine family retained from selected project reference; found 4141 brochure values must not be copied onto 4041 without confirming variant equivalence",
+      "sources": [
+        "https://hino.grupomavesa.com.ec/hubfs/FICHA%20TECNICA/HINO/FT%2BH700%2BZS1EPVD%2B-%2B4141.pdf?hsLang=es-ec",
+        "https://hino.com.sa/wp-content/uploads/2020/12/ZS-leaflet.pdf"
+      ]
+    }
+  ]
+}

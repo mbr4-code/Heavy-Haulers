@@ -1,27 +1,23 @@
 # Touch Driving Controls
 
-## Source component
+## Source foundation
 
-`TruckTouchDrivingInput` connects touch UI controls to the active `TruckVehicleController`:
+- `TruckTouchDrivingInput` provides steering slider input and gear up/down, reverse, neutral and transmission-mode buttons.
+- `TruckPedalInput` keeps throttle, service brake and clutch independently configurable as sliders or press-and-hold buttons.
+- Pedal sensitivity, rise/release rates and clutch bite shaping are configurable per binding.
+- Automatic transmission disables the clutch control and clears its input.
+- `TruckGameplayHUDBinder` rebinds steering, transmission and pedal input components whenever `TruckGarageSpawnService` changes the active truck.
+- Rebinding resets steering and held pedal values and sends zero throttle/brake/clutch to the outgoing truck before the new truck receives input.
 
-- Steering slider: normalized left/right steering from -1 to +1.
-- Gear up/down: requests the next forward gear or neutral.
-- Reverse and neutral: explicit gear selection requests.
-- Transmission mode: switches automatic/manual only while the truck is at or below 1 km/h.
-- Gear and transmission labels: display the current runtime state.
+## Unity setup
 
-The component delegates gear safety to `TruckVehicleController.TrySetGear`; reverse engagement speed, manual clutch requirements and dump-body gear restrictions remain enforced by the vehicle controller.
+1. Add `TruckTouchDrivingInput` and `TruckPedalInput` to the persistent gameplay Canvas/controller.
+2. Assign the active truck or use `TruckGameplayHUDBinder` with the garage spawn service.
+3. Assign steering slider and transmission buttons to the touch-driving component.
+4. Configure independent throttle, brake and clutch bindings in the pedal component.
+5. Add `TruckPedalButton` to press-and-hold pedal buttons and assign them to the corresponding bindings.
+6. Assign a persistent EventSystem and active UI input module in the production scene.
 
-## Unity Canvas wiring
+## Limits
 
-1. Add `TruckTouchDrivingInput` to the touch-driving HUD object.
-2. Assign the active truck controller, or place the HUD under the truck hierarchy for parent lookup.
-3. Assign a horizontal steering Slider and set its visual handle/track layout in the Canvas.
-4. Assign gear-up, gear-down, reverse, neutral and transmission-mode Buttons.
-5. Assign optional legacy UI Text fields for gear and transmission labels.
-6. Keep throttle, service-brake and clutch pedals connected through the existing `TruckPedalInput` component. The two components intentionally own separate controls.
-7. Ensure an active EventSystem and touch-capable input module exist in the gameplay scene.
-
-## Scope and limits
-
-This component does not create or position UI objects and does not implement a full steering-wheel graphic, camera, transmission simulation or automatic shifting strategy. It is a reusable input binding layer. The scene must supply the final touch layout and test it on the target Android aspect ratios.
+The scripts provide input behaviour and safe rebinding, not final button art or Canvas placement. The production HUD still needs authored layout/prefabs, per-device scaling and Play Mode testing. No Android input latency or touch interruption validation has been run here.

@@ -77,15 +77,6 @@ namespace HeavyHaulers.Vehicle
         public bool TryValidateForRuntime(out string reason)
         {
             reason = string.Empty;
-            if (rangeLabels == null) rangeLabels = Array.Empty<string>();
-            if (splitterLabels == null) splitterLabels = Array.Empty<string>();
-            if (neutralCorridors == null) neutralCorridors = Array.Empty<TruckGearboxNeutralCorridor>();
-            if (!Enum.IsDefined(typeof(TruckGearboxSelectorTopology), selectorTopology) ||
-                !Enum.IsDefined(typeof(TruckGearboxRangeControlMethod), rangeControlMethod))
-            {
-                reason = "The gearbox selector definition contains an unsupported enum value.";
-                return false;
-            }
             if (evidence != TruckGearboxPatternEvidence.Verified)
             {
                 reason = "The selected gearbox shift pattern is not manufacturer-verified.";
@@ -126,17 +117,12 @@ namespace HeavyHaulers.Vehicle
                 }
                 if (position.gearNumber == 0)
                     hasNeutral = true;
-                if (position.rangeIndex < -1 || position.splitterIndex < -1)
-                {
-                    reason = "Selector range and splitter indexes must be -1 or reference a defined state.";
-                    return false;
-                }
-                if (position.rangeIndex >= 0 && position.rangeIndex >= rangeLabels.Length)
+                if (position.rangeIndex >= 0 && (rangeLabels == null || position.rangeIndex >= rangeLabels.Length))
                 {
                     reason = "A selector position references an undefined range state.";
                     return false;
                 }
-                if (position.splitterIndex >= 0 && position.splitterIndex >= splitterLabels.Length)
+                if (position.splitterIndex >= 0 && (splitterLabels == null || position.splitterIndex >= splitterLabels.Length))
                 {
                     reason = "A selector position references an undefined splitter state.";
                     return false;
@@ -158,7 +144,7 @@ namespace HeavyHaulers.Vehicle
             {
                 TruckGearboxGateTrack track = gateTracks[i];
                 if (track == null || string.IsNullOrWhiteSpace(track.trackId) || !trackIds.Add(track.trackId) ||
-                    track.normalizedWidth <= 0f || !IsFinite(track.normalizedWidth) ||
+                    track.normalizedWidth <= 0f ||
                     !IsNormalized(track.start) || !IsNormalized(track.end) ||
                     Vector2.SqrMagnitude(track.end - track.start) < 0.000001f)
                 {
@@ -191,12 +177,14 @@ namespace HeavyHaulers.Vehicle
                 reason = "A knob-mounted range switch requires a multi-range selector definition.";
                 return false;
             }
+            if (splitterLabels == null)
+                splitterLabels = Array.Empty<string>();
+
             for (int i = 0; i < neutralCorridors.Length; i++)
             {
                 TruckGearboxNeutralCorridor corridor = neutralCorridors[i];
                 if (corridor == null || corridor.points == null || corridor.points.Length < 2 ||
-                    corridor.normalizedHalfWidth <= 0f || !IsFinite(corridor.normalizedHalfWidth) ||
-                    (corridor.rangeIndex >= 0 && corridor.rangeIndex >= rangeLabels.Length) || corridor.rangeIndex < -1)
+                    corridor.normalizedHalfWidth <= 0f)
                 {
                     reason = "Every neutral corridor needs at least two points and a positive width.";
                     return false;
@@ -215,13 +203,7 @@ namespace HeavyHaulers.Vehicle
 
         private static bool IsNormalized(Vector2 point)
         {
-            return IsFinite(point.x) && IsFinite(point.y) &&
-                   point.x >= 0f && point.x <= 1f && point.y >= 0f && point.y <= 1f;
-        }
-
-        private static bool IsFinite(float value)
-        {
-            return !float.IsNaN(value) && !float.IsInfinity(value);
+            return point.x >= 0f && point.x <= 1f && point.y >= 0f && point.y <= 1f;
         }
     }
 }
